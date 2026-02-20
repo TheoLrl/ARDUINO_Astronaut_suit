@@ -1,28 +1,38 @@
 .temp-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   text-align: center;
-  margin-top: 50px;
-  font-size: 1rem;
+  /* Remove fixed margins to prevent overflow */
+  margin: 0; 
+  padding: 0;
+  overflow: hidden;
+}
+
+.temp-container h1 {
+  font-size: 1.25rem;
+  margin: 0 0 1rem 0;
+  flex-shrink: 0;
 }
 
 .temperature-chart, .humidity-chart {
-  height: 20vh;  /* Set the height of both charts to 40% of the viewport height */
-  width: 80%;  /* Keep the width at 80% to take more space */
-  margin-left: auto;
-  margin-right: auto;
+  flex: 1; /* Grow to fill available space */
+  width: 100%;
+  min-height: 0; /* Important for flex child to shrink below content size */
+  position: relative;
 }
 
 .temperature-text, .humidity-text {
-  font-size: 1.4rem;
-  margin-top: 20px;
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
   font-weight: bold;
+  flex-shrink: 0;
 }
 
 .temperature-text {
-  color: rgb(75, 192, 192);  /* Temperature color (green/blue) */
-  margin-top: 5vh;  /* Set a relative margin based on viewport height */
+  color: var(--accent-data); 
 }
 
 .humidity-text {
-  color: rgb(0, 0, 128);  /* Humidity color (dark blue) */
-  margin-top: 5vh;  /* Set a relative margin for humidity */
+  color: var(--primary); 
 }

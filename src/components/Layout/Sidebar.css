@@ -1,0 +1,99 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1rem 0.75rem; /* Reduced padding */
+  box-sizing: border-box;
+  overflow-y: auto; /* Allow scrolling if content overflows */
+  overflow-x: hidden;
+}
+
+/* Optional: Custom Scrollbar for fresher look */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 3px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem; /* Reduced from 2.5rem */
+  padding-left: 0.5rem;
+}
+
+.sidebar-logo-icon {
+  font-size: 1.75rem;
+  color: var(
+    --accent-heart
+  ); /* Using red accent for rocket/brand if desired, or primary */
+  color: #f87171;
+}
+
+.sidebar-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+}
+
+.version {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: 0.25rem;
+  font-weight: 400;
+  vertical-align: super;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem; /* Reduced gap between items */
+}
+
+.menu-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 1rem; /* Reduced from 1.5rem */
+  margin-bottom: 0.25rem; /* Reduced from 0.5rem */
+  padding-left: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem; /* Reduced vertical padding */
+  border-radius: 0.5rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.menu-item:hover {
+  background-color: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+.menu-item.active {
+  background-color: rgba(59, 130, 246, 0.1); /* Primary with opacity */
+  color: var(--primary);
+}
+
+.menu-item.active .menu-icon {
+  color: var(--primary);
+}
+
+.menu-icon {
+  font-size: 1.25rem;
+}

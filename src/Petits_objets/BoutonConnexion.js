@@ -4,8 +4,8 @@ import "./BoutonConnexion.css";
 function BoutonConnexion({ onClick, connected, deviceName, error }) {
   const getButtonText = () => {
     if (error) return "❌ Connection lost";
-    if (connected) return `✅ Connected to ${deviceName}`;
-    return "🔌 Connect my Smart Suit";
+    if (connected) return "Connected";
+    return "🔌 Connect SmartSuit";
   };
 
   const className = `bouton-connexion${error ? " error" : connected ? " connected" : ""}`;

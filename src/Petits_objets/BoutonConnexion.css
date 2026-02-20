@@ -1,22 +1,33 @@
 .bouton-connexion {
-  background-color: #00ccff; /* Bleu par défaut */
+  background-color: transparent; /* Or a specific color, but likely we want it to look like a secondary action until connected? Or primary? User said match Start Recording which is green on start, red on stop. */
+  /* Actually, Start Recording is: background-color: #10B981; color: white; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; */
+  
+  /* Let's make the Connect button look like a primary button initially */
+  background-color: var(--primary); /* Blue */
   color: white;
   border: none;
-  padding: 14px 24px;
-  font-size: 5vw;
-  border-radius: 100px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem; /* Standard web font size, not vw */
+  border-radius: 6px; /* Match header radius */
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
+/* Green box when connected */
 .bouton-connexion.connected {
-  background-color: #75e55e; /* Vert pour connecté */
+  background-color: #10B981; /* Green to match established connection or success */
+  color: white;
 }
 
 .bouton-connexion.error {
-  background-color: #ec4e5e; /* Rouge pour erreur */
+  background-color: #EF4444; /* Red for error */
 }
 
 .bouton-connexion:hover {
-  filter: brightness(0.95);
+  filter: brightness(0.9);
 }

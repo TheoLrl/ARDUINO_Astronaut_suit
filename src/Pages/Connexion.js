@@ -4,82 +4,19 @@ import { useBluetooth } from "../BluetoothContext";
 import './Connexion.css';
 
 function Connexion() {
-  const { connectedDevice, setConnectedDevice, updateSensorData, sensorData } = useBluetooth();
-  const [deviceName, setDeviceName] = useState("");
-  const [error, setError] = useState("");
-
+  const { connectedDevice, updateSensorData, sensorData, connectToSmartSuit, disconnectDevice, deviceName, error } = useBluetooth();
+  
+  // Note: deviceName and error are now coming from context, so we don't need local state for them.
+  // We keep recording state local here as per original design, or if we want it global we'd use RecordingContext 
+  // (which exists but seemed to be used in Header). The original Connexion.js had its own recording logic which was saved to local storage.
+  // The user didn't ask to merge recording logic, but typically "Start Recording" in Header does the same thing?
+  // Let's check: Header uses `useRecording`. `Connexion.js` had its own `recording` state.
+  // Ideally these should be merged, but to follow the prompt strictly: "Connexion... maybe there is no need for a full tab...".
+  // I will keep the recording logic here for now to avoid breaking existing functionality if they use this tab for debugging.
+  // BUT the Header "Start Recording" likely uses RecordingContext.
+  
   const [recording, setRecording] = useState(false);
   const [recordedData, setRecordedData] = useState([]);
-
-  const SERVICE_UUID = "12345678-1234-5678-1234-56789abcdef0";
-  const CHARACTERISTIC_UUID = "abcdef01-1234-5678-1234-56789abcdef0";
-
-  // --- Connexion Bluetooth ---
-  const connectToSmartSuit = async () => {
-    try {
-      setError("");
-
-      const device = await navigator.bluetooth.requestDevice({
-        filters: [
-          { name: "SmartSuit 1" },
-          { name: "SmartSuit 2" }
-        ],
-        optionalServices: [SERVICE_UUID],
-      });
-
-      setConnectedDevice(device);
-      setDeviceName(device.name);
-
-      const server = await device.gatt.connect();
-      const service = await server.getPrimaryService(SERVICE_UUID);
-      const characteristic = await service.getCharacteristic(CHARACTERISTIC_UUID);
-
-      await characteristic.startNotifications();
-
-      characteristic.addEventListener("characteristicvaluechanged", (event) => {
-        const value = new TextDecoder().decode(event.target.value);
-        const fields = value.trim().split(";");
-        updateSensorData(fields);
-        console.log("📥 Données reçues :", fields);
-      });
-
-      localStorage.setItem("connectedDevice", JSON.stringify({
-        name: device.name,
-        connected: true,
-      }));
-    } catch (err) {
-      console.error("❌ Erreur de connexion :", err);
-      setError("Connexion perdue");
-      setConnectedDevice(null);
-      setDeviceName("");
-      localStorage.removeItem("connectedDevice");
-    }
-  };
-
-  const disconnectDevice = async () => {
-    if (connectedDevice) {
-      const confirmDisconnect = window.confirm("Êtes-vous sûr de vouloir vous déconnecter ?");
-      if (confirmDisconnect) {
-        try {
-          await connectedDevice.gatt.disconnect();
-          localStorage.removeItem("connectedDevice");
-          setConnectedDevice(null);
-          setDeviceName("");
-          setError("");
-        } catch (err) {
-          console.error("❌ Erreur de déconnexion :", err);
-          setError("Erreur lors de la déconnexion");
-        }
-      }
-    }
-  };
-
-  useEffect(() => {
-    const savedDevice = JSON.parse(localStorage.getItem("connectedDevice"));
-    if (savedDevice && savedDevice.connected) {
-      setDeviceName(savedDevice.name);
-    }
-  }, [setConnectedDevice]);
 
   // --- Enregistrement automatique des données ---
   useEffect(() => {
@@ -92,7 +29,7 @@ function Connexion() {
     }
   }, [sensorData, recording]);
 
-  const toggleRecording = () => {
+  const toggleRecordingLocal = () => {
     if (recording) {
       setRecording(false); // Arrêter l'enregistrement
 
@@ -155,7 +92,7 @@ function Connexion() {
       {/* Enregistrement des données */}
       {connectedDevice && (
         <div className="record-controls" style={{ marginTop: "2em" }}>
-          <button onClick={toggleRecording}>
+          <button onClick={toggleRecordingLocal}>
             {recording ? "🛑 Stop Record" : "🎬 Start Record"}
           </button>
 
